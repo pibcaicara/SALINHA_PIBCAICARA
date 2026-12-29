@@ -5,8 +5,8 @@
 // mudam no mesmo endereço, então vêm direto do cache. As páginas buscam a
 // rede primeiro (publicação nova aparece na hora) e só usam o cache sem
 // internet. Logo e ícones abrem do cache e atualizam em segundo plano.
-const CACHE = 'pibkids-v13'
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/logo.png']
+const CACHE = 'pibkids-v14'
+const SHELL = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-pibkids.png']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -66,7 +66,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return
   if (request.mode === 'navigate') {
     // Rede primeiro; sem internet, abre o app guardado.
-    event.respondWith(fetch(request).catch(() => caches.match('/index.html')))
+    event.respondWith(fetch(request).catch(() => caches.match('./index.html')))
     return
   }
   if (url.pathname.startsWith('/assets/')) {
